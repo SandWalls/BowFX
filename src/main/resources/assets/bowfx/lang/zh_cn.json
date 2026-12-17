@@ -1,0 +1,11 @@
+{
+  "item.bowfx.spectrum_bow": "光谱弓",
+  "itemGroup.bowfx": "BowFX",
+  "death.attack.bowfx": "%1$s 被光谱弓轰碎了",
+  "death.attack.bowfx.player": "%1$s 被 %2$s 用光谱弓轰碎了",
+  "key.categories.bowfx": "BowFX",
+  "key.bowfx.panel": "打开面板",
+  "subtitles.bowfx.chime": "铃音清响",
+  "subtitles.bowfx.screech": "空气尖鸣",
+  "subtitles.bowfx.thump": "沉响"
+}

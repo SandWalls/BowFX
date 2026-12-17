@@ -1,0 +1,23 @@
+{
+  "chime": {
+    "category": "player",
+    "subtitle": "subtitles.bowfx.chime",
+    "sounds": [
+      "bowfx:chime"
+    ]
+  },
+  "thump": {
+    "category": "player",
+    "subtitle": "subtitles.bowfx.thump",
+    "sounds": [
+      "bowfx:thump"
+    ]
+  },
+  "screech": {
+    "category": "player",
+    "subtitle": "subtitles.bowfx.screech",
+    "sounds": [
+      "bowfx:screech"
+    ]
+  }
+}

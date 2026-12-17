@@ -1,0 +1,11 @@
+{
+  "item.bowfx.spectrum_bow": "Spectrum Bow",
+  "itemGroup.bowfx": "BowFX",
+  "death.attack.bowfx": "%1$s was shattered by the Spectrum Bow",
+  "death.attack.bowfx.player": "%1$s was shattered by %2$s with the Spectrum Bow",
+  "key.categories.bowfx": "BowFX",
+  "key.bowfx.panel": "Open Menu",
+  "subtitles.bowfx.chime": "Bell rings",
+  "subtitles.bowfx.screech": "Air screams",
+  "subtitles.bowfx.thump": "Deep thump"
+}

@@ -2,6 +2,7 @@ package com.sandwalls.bowfx.event;
 
 import com.sandwalls.bowfx.BowFx;
 import com.sandwalls.bowfx.registry.ModItems;
+import com.sandwalls.bowfx.util.CarveQueue;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.Level;
@@ -49,6 +50,15 @@ public final class CommonEvents
     private static final Map<UUID, java.util.List<BlockPos>> PLAYER_LIGHTS = new HashMap<>();
 
     private static final Map<UUID, BlockPos> LIGHT_ANCHORS = new HashMap<>();
+
+    @SubscribeEvent
+    public static void onServerTick(TickEvent.ServerTickEvent event)
+    {
+        if (event.phase == TickEvent.Phase.END)
+        {
+            CarveQueue.tick();
+        }
+    }
 
     @SubscribeEvent
     public static void onPlayerTick(TickEvent.PlayerTickEvent event)

@@ -86,7 +86,7 @@ public class BowFxScreen extends Screen
     private void layout()
     {
         this.winW = Math.max(200, Math.min(242, this.width / 3));
-        this.winH = Math.max(150, Math.min(310, this.height - 64));
+        this.winH = Math.max(150, Math.min(310, this.height - 30));
         this.winX = this.width - this.winW - 10;
         this.winY = 22;
         this.listTop = this.winY + TAB_H + BAR_H;
@@ -393,8 +393,14 @@ public class BowFxScreen extends Screen
                     x + 6, ny + i * 11, on ? 0xFFFFE9F7 : TEXT_DIM, false);
         }
 
+        int by = ny + n * 11 + 12;
+        int limit = this.winY + this.winH - 6 - 20;
+        if (by > limit)
+        {
+            by = Math.max(this.winY + TAB_H + BAR_H + 8, limit);
+        }
         this.breakX = x + 6;
-        this.breakY = ny + n * 11 + 12;
+        this.breakY = by;
         this.breakW = 148;
         this.breakH = 16;
         boolean br = BlockBreak.allow();

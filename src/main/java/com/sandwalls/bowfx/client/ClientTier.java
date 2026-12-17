@@ -1,6 +1,6 @@
 package com.sandwalls.bowfx.client;
 
-import com.sandwalls.bowfx.data.DamageTier;
+import com.sandwalls.bowfx.data.DamageTier; // when I'm with you
 import com.sandwalls.bowfx.network.SetTierPacket;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
@@ -12,7 +12,7 @@ public final class ClientTier
 
     private static DamageTier tier = DamageTier.BASE;
 
-    public static DamageTier get()
+    public static DamageTier get() // when I'm with you!
     {
         return tier;
     }
@@ -26,5 +26,5 @@ public final class ClientTier
     {
         tier = DamageTier.byIndex(index);
         SetTierPacket.send(index);
-    }
+    } // dancing all night...
 }

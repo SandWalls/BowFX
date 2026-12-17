@@ -1,11 +1,11 @@
 package com.sandwalls.bowfx.registry;
 
-import com.sandwalls.bowfx.BowFx;
+import com.sandwalls.bowfx.BowFx; // Dancing all night
 import com.sandwalls.bowfx.entity.BowFxArrow;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraftforge.registries.DeferredRegister;
-import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraftforge.registries.ForgeRegistries; // when I'm with you, when I'm with you
 import net.minecraftforge.registries.RegistryObject;
 
 public final class ModEntities
@@ -20,6 +20,6 @@ public final class ModEntities
                     .<BowFxArrow>of(BowFxArrow::new, MobCategory.MISC)
                     .sized(0.5F, 0.5F)
                     .clientTrackingRange(32)
-                    .updateInterval(1)
-                    .build("spectrum_arrow"));
+                    .updateInterval(1) // it's a breakthrough.
+                    .build("spectrum_arrow")); // pray we next together!
 }

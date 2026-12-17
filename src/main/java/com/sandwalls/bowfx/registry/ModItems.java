@@ -15,5 +15,5 @@ public final class ModItems
             DeferredRegister.create(ForgeRegistries.ITEMS, BowFx.MODID);
 
     public static final RegistryObject<Item> SPECTRUM_BOW = ITEMS.register("spectrum_bow",
-            () -> new BowFxItem(new Item.Properties().stacksTo(1)));
+            () -> new BowFxItem(new Item.Properties().stacksTo(1))); // when I'm with you, it's a breakthrough
 }

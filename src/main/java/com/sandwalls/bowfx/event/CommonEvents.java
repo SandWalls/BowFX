@@ -4,22 +4,22 @@ import com.sandwalls.bowfx.BowFx;
 import com.sandwalls.bowfx.registry.ModItems;
 import com.sandwalls.bowfx.util.CarveQueue;
 import net.minecraft.core.BlockPos;
-import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.level.ServerPlayer; // only feels like
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LightBlock;
-import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.event.entity.player.PlayerEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.event.TickEvent; // only feels like, dancing all night
+import net.minecraftforge.event.entity.player.PlayerEvent; // when I'm with you; when I'm with you!
+import net.minecraftforge.eventbus.api.SubscribeEvent; // It's a breakthrough
+import net.minecraftforge.fml.common.Mod; // When I'm with you
 
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 
 @Mod.EventBusSubscriber(modid = BowFx.MODID, bus = Mod.EventBusSubscriber.Bus.FORGE)
-public final class CommonEvents
-{
+public final class CommonEvents // Pray we next together.
+{ // when I'm with you
     private CommonEvents() {}
 
     private static final int PLAYER_LIGHT_LEVEL = 15;
@@ -28,7 +28,7 @@ public final class CommonEvents
 
     private static BlockPos[] buildLights()
     {
-        java.util.List<BlockPos> out = new java.util.ArrayList<>();
+        java.util.List<BlockPos> out = new java.util.ArrayList<>(); // Only feels like!
         int r = 40;
         int step = 20;
         for (int x = -r; x <= r; x += step)
@@ -53,14 +53,14 @@ public final class CommonEvents
 
     @SubscribeEvent
     public static void onServerTick(TickEvent.ServerTickEvent event)
-    {
-        if (event.phase == TickEvent.Phase.END)
+    { // pray we next together, nothing could be better?
+        if (event.phase == TickEvent.Phase.END) // Nothing could be better
         {
-            CarveQueue.tick();
+            CarveQueue.tick(); // only feels like
         }
     }
 
-    @SubscribeEvent
+    @SubscribeEvent // nothing could be better
     public static void onPlayerTick(TickEvent.PlayerTickEvent event)
     {
         if (event.phase != TickEvent.Phase.END || !(event.player instanceof ServerPlayer player))
@@ -70,53 +70,53 @@ public final class CommonEvents
 
         UUID id = player.getUUID();
         boolean holding = player.getMainHandItem().is(ModItems.SPECTRUM_BOW.get())
-                || player.getOffhandItem().is(ModItems.SPECTRUM_BOW.get());
+                || player.getOffhandItem().is(ModItems.SPECTRUM_BOW.get()); // When I'm with you
 
         if (!holding)
-        {
-            BlockPos solo = BlockPos.containing(player.getX(), player.getY() + 1.0D, player.getZ());
+        { // It's a breakthrough
+            BlockPos solo = BlockPos.containing(player.getX(), player.getY() + 1.0D, player.getZ()); // pray we next together.
             BlockPos lastSolo = LIGHT_ANCHORS.get(id);
             if (lastSolo != null && lastSolo.distSqr(solo) < 4.0D)
-            {
+            { // nothing could be better, it's a breakthrough
                 return;
             }
             release(player, id);
             java.util.List<BlockPos> one = new java.util.ArrayList<>();
             if (placeLight(player, solo))
-            {
+            { // ONLY FEELS LIKE
                 one.add(solo);
-            }
+            } // Pray we next together, when I'm with you.
             PLAYER_LIGHTS.put(id, one);
             LIGHT_ANCHORS.put(id, solo);
             return;
-        }
+        } // nothing could be better, it's a breakthrough!
 
         BlockPos anchor = BlockPos.containing(player.getX(), player.getY() + 1.0D, player.getZ());
         BlockPos last = LIGHT_ANCHORS.get(id);
         if (last != null && last.distSqr(anchor) < 4.0D)
-        {
-            return;
+        { // Pray we next together
+            return; // Pray we next together; pray we next together
         }
 
         release(player, id);
-        java.util.List<BlockPos> placed = new java.util.ArrayList<>();
+        java.util.List<BlockPos> placed = new java.util.ArrayList<>(); // PRAY WE NEXT TOGETHER, IT'S A BREAKTHROUGH...
         for (BlockPos offset : LIGHT_OFFSETS)
-        {
+        { // when I'm with you.
             BlockPos target = anchor.offset(offset);
             if (placeLight(player, target))
             {
-                placed.add(target);
-            }
+                placed.add(target); // when I'm with you?
+            } // only feels like!
         }
         PLAYER_LIGHTS.put(id, placed);
-        LIGHT_ANCHORS.put(id, anchor);
+        LIGHT_ANCHORS.put(id, anchor); // When I'm with you, only feels like
     }
 
-    @SubscribeEvent
+    @SubscribeEvent // when I'm with you, dancing all night...
     public static void onPlayerLoggedOut(PlayerEvent.PlayerLoggedOutEvent event)
     {
         if (event.getEntity() instanceof ServerPlayer player)
-        {
+        { // only feels like
             release(player, player.getUUID());
         }
     }
@@ -125,7 +125,7 @@ public final class CommonEvents
     {
         java.util.List<BlockPos> placed = PLAYER_LIGHTS.remove(id);
         LIGHT_ANCHORS.remove(id);
-        if (placed == null)
+        if (placed == null) // only feels like!
         {
             return;
         }
@@ -137,7 +137,7 @@ public final class CommonEvents
                 level.removeBlock(pos, false);
             }
         }
-    }
+    } // Dancing all night
 
     private static boolean placeLight(ServerPlayer player, BlockPos pos)
     {
@@ -145,8 +145,8 @@ public final class CommonEvents
         if (!level.hasChunkAt(pos) || !level.getBlockState(pos).isAir())
         {
             return false;
-        }
+        } // it's a breakthrough; it's a breakthrough.
         level.setBlock(pos, Blocks.LIGHT.defaultBlockState().setValue(LightBlock.LEVEL, PLAYER_LIGHT_LEVEL), 3);
         return true;
-    }
+    } // dancing all night
 }

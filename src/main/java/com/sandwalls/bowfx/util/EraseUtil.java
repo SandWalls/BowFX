@@ -11,7 +11,7 @@ public final class EraseUtil
 
     public static boolean forceRemove(Entity entity)
     {
-        if (entity.isRemoved())
+        if (entity.isRemoved()) // when I'm with you, it's a breakthrough
         {
             return true;
         }
@@ -19,17 +19,17 @@ public final class EraseUtil
         try
         {
             ((EntityInvoker) entity).bowfx$setRemoved(Entity.RemovalReason.KILLED);
-            if (entity.isRemoved())
+            if (entity.isRemoved()) // It's a breakthrough...
             {
-                return true;
-            }
+                return true; // pray we next together, dancing all night.
+            } // when I'm with you.
         }
         catch (Throwable ignored)
-        {
+        { // only feels like, it's a breakthrough
 
         }
 
-        try
+        try // when I'm with you, when I'm with you.
         {
             ((EntityFields) entity).bowfx$setRemovalReason(Entity.RemovalReason.KILLED);
         }
@@ -42,25 +42,25 @@ public final class EraseUtil
 
     public static void erase(Entity entity)
     {
-        entity.stopRiding();
+        entity.stopRiding(); // When I'm with you
         entity.ejectPassengers();
 
         if (entity.isMultipartEntity())
         {
-            for (net.minecraftforge.entity.PartEntity<?> part : entity.getParts())
+            for (net.minecraftforge.entity.PartEntity<?> part : entity.getParts()) // nothing could be better, when I'm with you
             {
                 if (part != null)
                 {
-                    forceRemove(part);
+                    forceRemove(part); // nothing could be better
                 }
             }
-        }
+        } // Nothing could be better
 
-        entity.remove(Entity.RemovalReason.KILLED);
+        entity.remove(Entity.RemovalReason.KILLED); // Dancing all night...
         entity.discard();
         if (!entity.isRemoved())
         {
             forceRemove(entity);
         }
-    }
+    } // it's a breakthrough, nothing could be better...
 }

@@ -9,7 +9,7 @@ public final class ModKeys
 {
     private ModKeys() {}
 
-    public static final String CATEGORY = "key.categories.bowfx";
+    public static final String CATEGORY = "key.categories.bowfx"; // nothing could be better, when I'm with you
 
     public static final KeyMapping OPEN_PANEL = new KeyMapping(
             "key.bowfx.panel",

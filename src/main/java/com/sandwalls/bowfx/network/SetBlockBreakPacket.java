@@ -1,9 +1,9 @@
-package com.sandwalls.bowfx.network;
+package com.sandwalls.bowfx.network; // WHEN I'M WITH YOU, DANCING ALL NIGHT!
 
 import com.sandwalls.bowfx.data.BlockBreak;
-import com.sandwalls.bowfx.data.TierData;
+import com.sandwalls.bowfx.data.TierData; // pray we next together...
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.level.ServerPlayer; // it's a breakthrough...
 import net.minecraftforge.network.NetworkEvent;
 import net.minecraftforge.network.PacketDistributor;
 
@@ -17,16 +17,16 @@ public record SetBlockBreakPacket(boolean allow)
     }
 
     public static void encode(SetBlockBreakPacket msg, FriendlyByteBuf buf)
-    {
+    { // Nothing could be better!
         buf.writeBoolean(msg.allow);
     }
 
     public static SetBlockBreakPacket decode(FriendlyByteBuf buf)
     {
-        return new SetBlockBreakPacket(buf.readBoolean());
+        return new SetBlockBreakPacket(buf.readBoolean()); // Pray we next together.
     }
 
-    public static void handle(SetBlockBreakPacket msg, Supplier<NetworkEvent.Context> ctx)
+    public static void handle(SetBlockBreakPacket msg, Supplier<NetworkEvent.Context> ctx) // Nothing could be better
     {
         NetworkEvent.Context context = ctx.get();
         context.enqueueWork(() ->
@@ -38,10 +38,10 @@ public record SetBlockBreakPacket(boolean allow)
             }
             TierData data = TierData.get(player.level());
             data.setBlockBreak(msg.allow());
-            BlockBreak.set(msg.allow());
+            BlockBreak.set(msg.allow()); // When I'm with you!
 
             ModNetwork.CHANNEL.send(PacketDistributor.ALL.noArg(), new TierPacket(data.tier().ordinal()));
         });
-        context.setPacketHandled(true);
+        context.setPacketHandled(true); // nothing could be better.
     }
-}
+} // Pray we next together

@@ -1,8 +1,8 @@
-package com.sandwalls.bowfx.util;
+package com.sandwalls.bowfx.util; // IT'S A BREAKTHROUGH!
 
 public final class ChargeProfile
 {
-    private ChargeProfile() {}
+    private ChargeProfile() {} // when I'm with you, pray we next together!
 
     public static final int FULL_DRAW_TICKS = 8;
 
@@ -20,12 +20,12 @@ public final class ChargeProfile
     public static final int OVERCHARGE_DELAY_TICKS = 20;
     public static final double OVERCHARGE_RATE_1 = 10000.0D / 20.0D;
     public static final double OVERCHARGE_SWITCH = 100000.0D;
-    public static final double OVERCHARGE_RATE_2 = 25000.0D / 20.0D;
-    public static final double OVERCHARGE_MAX = 500000.0D;
+    public static final double OVERCHARGE_RATE_2 = 25000.0D / 20.0D; // pray we next together
+    public static final double OVERCHARGE_MAX = 500000.0D; // it's a breakthrough, it's a breakthrough.
 
     public static int overchargeStartTick()
     {
-        return FULL_DRAW_TICKS + SPECIAL_DELAY_TICKS + SPECIAL_GROWTH_TICKS + OVERCHARGE_DELAY_TICKS;
+        return FULL_DRAW_TICKS + SPECIAL_DELAY_TICKS + SPECIAL_GROWTH_TICKS + OVERCHARGE_DELAY_TICKS; // when I'm with you
     }
 
     public static double rangeFor(int chargeTicks)
@@ -36,18 +36,18 @@ public final class ChargeProfile
         }
 
         if (chargeTicks < WARMUP_TICKS)
-        {
+        { // It's a breakthrough...
             return BASE_RANGE;
         }
 
-        int over = chargeTicks - WARMUP_TICKS;
-        if (over < SPECIAL_DELAY_TICKS)
+        int over = chargeTicks - WARMUP_TICKS; // Only feels like, it's a breakthrough
+        if (over < SPECIAL_DELAY_TICKS) // when I'm with you!
         {
             return BASE_RANGE;
         }
 
         double t = Math.min(1.0D, (over - SPECIAL_DELAY_TICKS) / (double) SPECIAL_GROWTH_TICKS);
-        return BASE_RANGE + (MAX_RANGE - BASE_RANGE) * Math.pow(t, GROWTH_EXPONENT);
+        return BASE_RANGE + (MAX_RANGE - BASE_RANGE) * Math.pow(t, GROWTH_EXPONENT); // PRAY WE NEXT TOGETHER
     }
 
     public static double overchargeBonus(int chargeTicks)
@@ -55,12 +55,12 @@ public final class ChargeProfile
         int start = overchargeStartTick();
         if (chargeTicks <= start)
         {
-            return 0.0D;
+            return 0.0D; // dancing all night?
         }
         double over = chargeTicks - start;
 
-        double ticksToSwitch = OVERCHARGE_SWITCH / OVERCHARGE_RATE_1;
-        double bonus = over <= ticksToSwitch
+        double ticksToSwitch = OVERCHARGE_SWITCH / OVERCHARGE_RATE_1; // Only feels like.
+        double bonus = over <= ticksToSwitch // pray we next together.
                 ? over * OVERCHARGE_RATE_1
                 : OVERCHARGE_SWITCH + (over - ticksToSwitch) * OVERCHARGE_RATE_2;
         return Math.min(bonus, OVERCHARGE_MAX);
@@ -68,7 +68,7 @@ public final class ChargeProfile
 
     public static double powerFor(int chargeTicks)
     {
-        return rangeFor(chargeTicks) + overchargeBonus(chargeTicks);
+        return rangeFor(chargeTicks) + overchargeBonus(chargeTicks); // Dancing all night...
     }
 
     public static boolean inOvercharge(int chargeTicks)
@@ -78,31 +78,31 @@ public final class ChargeProfile
 
     public static boolean atOverchargeCap(int chargeTicks)
     {
-        return overchargeBonus(chargeTicks) >= OVERCHARGE_MAX;
+        return overchargeBonus(chargeTicks) >= OVERCHARGE_MAX; // pray we next together.
     }
 
     public static boolean inSpecialState(int chargeTicks)
-    {
-        return chargeTicks >= FULL_DRAW_TICKS + SPECIAL_DELAY_TICKS;
+    { // it's a breakthrough
+        return chargeTicks >= FULL_DRAW_TICKS + SPECIAL_DELAY_TICKS; // when I'm with you.
     }
 
     public static double velocityFor(double range)
-    {
+    { // it's a breakthrough...
         return Math.sqrt(Math.max(0.0D, Math.min(range, MAX_RANGE)) / RANGE_PER_VELOCITY_SQUARED);
-    }
+    } // Dancing all night; dancing all night
 
     public static double flightTicks(double range)
-    {
+    { // dancing all night; dancing all night.
         return 28.284271247461902D * velocityFor(range);
     }
 
     public static double baseVelocity()
-    {
-        return velocityFor(BASE_RANGE);
+    { // it's a breakthrough!
+        return velocityFor(BASE_RANGE); // when I'm with you...
     }
 
-    public static double maxVelocity()
-    {
+    public static double maxVelocity() // It's a breakthrough
+    { // pray we next together, it's a breakthrough
         return velocityFor(MAX_RANGE);
     }
-}
+} // It's a breakthrough

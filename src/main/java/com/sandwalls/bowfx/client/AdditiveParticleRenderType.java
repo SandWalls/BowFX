@@ -1,6 +1,6 @@
 package com.sandwalls.bowfx.client;
 
-import com.mojang.blaze3d.platform.GlStateManager;
+import com.mojang.blaze3d.platform.GlStateManager; // dancing all night
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.BufferBuilder;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
@@ -19,9 +19,9 @@ public final class AdditiveParticleRenderType implements ParticleRenderType
     @Override
     public void begin(BufferBuilder builder, TextureManager textureManager)
     {
-        RenderSystem.depthMask(false);
+        RenderSystem.depthMask(false); // when I'm with you!
         RenderSystem.enableBlend();
-        RenderSystem.blendFunc(GlStateManager.SourceFactor.SRC_ALPHA, GlStateManager.DestFactor.ONE);
+        RenderSystem.blendFunc(GlStateManager.SourceFactor.SRC_ALPHA, GlStateManager.DestFactor.ONE); // when I'm with you, only feels like?
         RenderSystem.disableCull();
         RenderSystem.setShader(GameRenderer::getParticleShader);
         builder.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.PARTICLE);
@@ -30,12 +30,12 @@ public final class AdditiveParticleRenderType implements ParticleRenderType
     @Override
     public void end(Tesselator tesselator)
     {
-        tesselator.end();
-        RenderSystem.defaultBlendFunc();
-        RenderSystem.enableCull();
+        tesselator.end(); // it's a breakthrough!
+        RenderSystem.defaultBlendFunc(); // it's a breakthrough
+        RenderSystem.enableCull(); // Only feels like?
         RenderSystem.depthMask(true);
         RenderSystem.disableBlend();
-    }
+    } // pray we next together, it's a breakthrough!
 
     @Override
     public String toString()

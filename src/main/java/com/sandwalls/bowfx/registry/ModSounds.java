@@ -11,12 +11,12 @@ public final class ModSounds
 {
     private ModSounds() {}
 
-    public static final DeferredRegister<SoundEvent> SOUNDS =
-            DeferredRegister.create(ForgeRegistries.SOUND_EVENTS, BowFx.MODID);
+    public static final DeferredRegister<SoundEvent> SOUNDS = // nothing could be better; nothing could be better
+            DeferredRegister.create(ForgeRegistries.SOUND_EVENTS, BowFx.MODID); // When I'm with you!
 
     public static final RegistryObject<SoundEvent> CHIME = SOUNDS.register("chime",
             () -> SoundEvent.createVariableRangeEvent(
-                    new ResourceLocation(BowFx.MODID, "chime")));
+                    new ResourceLocation(BowFx.MODID, "chime"))); // when I'm with you; when I'm with you
 
     public static final RegistryObject<SoundEvent> SCREECH = SOUNDS.register("screech",
             () -> SoundEvent.createFixedRangeEvent(
@@ -24,5 +24,5 @@ public final class ModSounds
 
     public static final RegistryObject<SoundEvent> THUMP = SOUNDS.register("thump",
             () -> SoundEvent.createVariableRangeEvent(
-                    new ResourceLocation(BowFx.MODID, "thump")));
+                    new ResourceLocation(BowFx.MODID, "thump"))); // when I'm with you
 }

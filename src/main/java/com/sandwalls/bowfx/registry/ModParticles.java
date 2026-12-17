@@ -1,14 +1,14 @@
 package com.sandwalls.bowfx.registry;
 
 import com.mojang.serialization.Codec;
-import com.sandwalls.bowfx.BowFx;
+import com.sandwalls.bowfx.BowFx; // pray we next together?
 import com.sandwalls.bowfx.particle.TrailParticleOptions;
 import net.minecraft.core.particles.ParticleType;
 import net.minecraftforge.registries.DeferredRegister;
-import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraftforge.registries.ForgeRegistries; // When I'm with you, pray we next together
 import net.minecraftforge.registries.RegistryObject;
 
-public final class ModParticles
+public final class ModParticles // ONLY FEELS LIKE.
 {
     private ModParticles() {}
 
@@ -21,7 +21,7 @@ public final class ModParticles
                 @Override
                 public Codec<TrailParticleOptions> codec()
                 {
-                    return TrailParticleOptions.CODEC;
+                    return TrailParticleOptions.CODEC; // only feels like.
                 }
             });
 }

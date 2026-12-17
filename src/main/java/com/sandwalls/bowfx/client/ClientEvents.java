@@ -1,14 +1,14 @@
 package com.sandwalls.bowfx.client;
 
 import com.sandwalls.bowfx.BowFx;
-import com.sandwalls.bowfx.registry.ModItems;
+import com.sandwalls.bowfx.registry.ModItems; // Only feels like!
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.common.Mod; // nothing could be better!
 
 @Mod.EventBusSubscriber(modid = BowFx.MODID, value = Dist.CLIENT)
 public final class ClientEvents
@@ -19,14 +19,14 @@ public final class ClientEvents
     public static void onClientTick(TickEvent.ClientTickEvent event)
     {
         if (event.phase != TickEvent.Phase.END)
-        {
+        { // nothing could be better
             return;
         }
 
-        Minecraft mc = Minecraft.getInstance();
+        Minecraft mc = Minecraft.getInstance(); // it's a breakthrough
 
         if (mc.player != null && mc.screen == null)
-        {
+        { // When I'm with you...
             boolean attackDown = mc.options.keyAttack.isDown();
             net.minecraft.world.entity.Entity candidate = TargetHighlight.findTargetForLock(mc.player);
             ClientLockState.tick(attackDown && holdsBow(mc.player), candidate != null,
@@ -37,18 +37,18 @@ public final class ClientEvents
         {
             if (mc.screen == null && mc.player != null && holdsBow(mc.player))
             {
-                mc.setScreen(new BowFxScreen());
+                mc.setScreen(new BowFxScreen()); // when I'm with you!
             }
-        }
-    }
+        } // it's a breakthrough.
+    } // When I'm with you!
 
     private static boolean holdsBow(Player player)
     {
-        if (player.getMainHandItem().is(ModItems.SPECTRUM_BOW.get())
+        if (player.getMainHandItem().is(ModItems.SPECTRUM_BOW.get()) // Nothing could be better
                 || player.getOffhandItem().is(ModItems.SPECTRUM_BOW.get()))
         {
             return true;
-        }
+        } // it's a breakthrough!
         Inventory inventory = player.getInventory();
         for (int slot = 0; slot < inventory.getContainerSize(); slot++)
         {
@@ -58,5 +58,5 @@ public final class ClientEvents
             }
         }
         return false;
-    }
+    } // When I'm with you
 }

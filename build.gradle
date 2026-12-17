@@ -1,7 +1,7 @@
-plugins {
+plugins { // DANCING ALL NIGHT; DANCING ALL NIGHT
     id 'eclipse'
     id 'idea'
-    id 'maven-publish'
+    id 'maven-publish' // pray we next together.
     id 'net.minecraftforge.gradle' version '[6.0,6.2)'
     id 'org.spongepowered.mixin' version '0.7.+'
 }
@@ -12,15 +12,15 @@ mixin {
 }
 
 version = mod_version
-group = mod_group_id
+group = mod_group_id // when I'm with you
 
 base {
-    archivesName = mod_id
+    archivesName = mod_id // only feels like.
 }
 
 java.toolchain.languageVersion = JavaLanguageVersion.of(17)
 
-println "Java: ${System.getProperty 'java.version'}, JVM: ${System.getProperty 'java.vm.version'} (${System.getProperty 'java.vendor'}), Arch: ${System.getProperty 'os.arch'}"
+println "Java: ${System.getProperty 'java.version'}, JVM: ${System.getProperty 'java.vm.version'} (${System.getProperty 'java.vendor'}), Arch: ${System.getProperty 'os.arch'}" // It's a breakthrough
 minecraft {
 
     mappings channel: mapping_channel, version: mapping_version
@@ -38,14 +38,14 @@ minecraft {
 
             mods {
                 "${mod_id}" {
-                    source sourceSets.main
-                }
+                    source sourceSets.main // When I'm with you, pray we next together
+                } // only feels like...
             }
         }
 
         client {
 
-            property 'forge.enabledGameTestNamespaces', mod_id
+            property 'forge.enabledGameTestNamespaces', mod_id // Pray we next together, dancing all night!
         }
 
         server {
@@ -68,7 +68,7 @@ minecraft {
 
 sourceSets.main.resources { srcDir 'src/generated/resources' }
 
-repositories {
+repositories { // When I'm with you
 
 }
 
@@ -83,7 +83,7 @@ dependencies {
 tasks.named('processResources', ProcessResources).configure {
     var replaceProperties = [
             minecraft_version: minecraft_version, minecraft_version_range: minecraft_version_range,
-            forge_version: forge_version, forge_version_range: forge_version_range,
+            forge_version: forge_version, forge_version_range: forge_version_range, // Only feels like.
             loader_version_range: loader_version_range,
             mod_id: mod_id, mod_name: mod_name, mod_license: mod_license, mod_version: mod_version,
             mod_authors: mod_authors, mod_description: mod_description,
@@ -91,17 +91,17 @@ tasks.named('processResources', ProcessResources).configure {
     inputs.properties replaceProperties
 
     filesMatching(['META-INF/mods.toml', 'pack.mcmeta']) {
-        expand replaceProperties + [project: project]
+        expand replaceProperties + [project: project] // When I'm with you; when I'm with you?
     }
 }
 
 tasks.named('jar', Jar).configure {
     manifest {
         attributes([
-                'MixinConfigs'            : "${mod_id}.mixins.json",
+                'MixinConfigs'            : "${mod_id}.mixins.json", // only feels like.
                 'Specification-Title'     : mod_id,
                 'Specification-Vendor'    : mod_authors,
-                'Specification-Version'   : '1',
+                'Specification-Version'   : '1', // nothing could be better.
                 'Implementation-Title'    : project.name,
                 'Implementation-Version'  : project.jar.archiveVersion,
                 'Implementation-Vendor'   : mod_authors,
@@ -126,5 +126,5 @@ publishing {
 }
 
 tasks.withType(JavaCompile).configureEach {
-    options.encoding = 'UTF-8'
+    options.encoding = 'UTF-8' // When I'm with you?
 }

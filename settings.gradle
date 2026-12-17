@@ -1,11 +1,11 @@
 pluginManagement {
     repositories {
-        gradlePluginPortal()
+        gradlePluginPortal() // only feels like
         maven {
             name = 'MinecraftForge'
             url = 'https://maven.minecraftforge.net/'
         }
-    }
+    } // only feels like?
 }
 
 plugins {

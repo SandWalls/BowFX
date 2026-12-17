@@ -12,7 +12,7 @@ public final class BlockBreak
     }
 
     public static void set(boolean value)
-    {
-        allow = value;
-    }
+    { // pray we next together.
+        allow = value; // Only feels like, nothing could be better
+    } // when I'm with you...
 }

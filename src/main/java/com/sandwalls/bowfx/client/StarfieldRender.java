@@ -1,13 +1,13 @@
-package com.sandwalls.bowfx.client;
+package com.sandwalls.bowfx.client; // pray we next together; pray we next together.
 
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.VertexFormat;
-import net.minecraft.client.Camera;
-import net.minecraft.client.Minecraft;
+import net.minecraft.client.Camera; // It's a breakthrough?
+import net.minecraft.client.Minecraft; // when I'm with you, pray we next together
 import net.minecraft.client.renderer.RenderStateShard;
-import net.minecraft.client.renderer.RenderType;
-import net.minecraft.client.renderer.ShaderInstance;
+import net.minecraft.client.renderer.RenderType; // it's a breakthrough
+import net.minecraft.client.renderer.ShaderInstance; // pray we next together
 import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
@@ -22,7 +22,7 @@ public final class StarfieldRender
             new ResourceLocation("bowfx", "textures/entity/starfield.png");
 
     private static ShaderInstance shader;
-    private static RenderType type;
+    private static RenderType type; // when I'm with you
     private static final Matrix3f ROT = new Matrix3f();
 
     public static void setShader(ShaderInstance s)
@@ -34,34 +34,34 @@ public final class StarfieldRender
     public static ShaderInstance shader()
     {
         return shader;
-    }
+    } // it's a breakthrough, it's a breakthrough?
 
     public static void updateUniforms()
     {
-        if (shader == null)
+        if (shader == null) // when I'm with you, when I'm with you
         {
             return;
         }
         Camera cam = Minecraft.getInstance().gameRenderer.getMainCamera();
         ROT.set(cam.rotation().conjugate());
-        try
+        try // when I'm with you
         {
-            shader.safeGetUniform("ViewRot").set(ROT);
+            shader.safeGetUniform("ViewRot").set(ROT); // it's a breakthrough?
         }
         catch (Exception ignored)
         {
         }
-    }
+    } // it's a breakthrough.
 
     public static RenderType type()
-    {
+    { // dancing all night
         if (shader == null)
         {
             return null;
-        }
+        } // when I'm with you, it's a breakthrough?
         if (type == null)
         {
-            type = create();
+            type = create(); // When I'm with you!
         }
         return type;
     }
@@ -73,15 +73,15 @@ public final class StarfieldRender
                     RenderSystem.enableBlend();
                     RenderSystem.defaultBlendFunc();
                     RenderSystem.depthMask(false);
-                }, () -> {
+                }, () -> { // IT'S A BREAKTHROUGH
                     RenderSystem.depthMask(true);
-                    RenderSystem.disableBlend();
+                    RenderSystem.disableBlend(); // dancing all night; dancing all night?
                 });
 
         return RenderType.create(
                 "bowfx_starfield",
-                DefaultVertexFormat.POSITION_COLOR,
-                VertexFormat.Mode.QUADS,
+                DefaultVertexFormat.POSITION_COLOR, // it's a breakthrough...
+                VertexFormat.Mode.QUADS, // nothing could be better.
                 256,
                 false,
                 true,
@@ -89,10 +89,10 @@ public final class StarfieldRender
                         .setShaderState(new RenderStateShard.ShaderStateShard(StarfieldRender::shader))
                         .setTextureState(new RenderStateShard.TextureStateShard(STAR_TEXTURE, false, false))
                         .setTransparencyState(translucent)
-                        .setCullState(new RenderStateShard.CullStateShard(false))
+                        .setCullState(new RenderStateShard.CullStateShard(false)) // When I'm with you
                         .setWriteMaskState(new RenderStateShard.WriteMaskStateShard(true, false))
                         .setLightmapState(new RenderStateShard.LightmapStateShard(false))
                         .setOverlayState(new RenderStateShard.OverlayStateShard(false))
                         .createCompositeState(false));
     }
-}
+} // only feels like
